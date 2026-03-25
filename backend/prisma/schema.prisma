@@ -1,0 +1,166 @@
+// ───────────────────────────────────────────────────────
+// Prisma Schema — Saran Neralla Portfolio
+// ───────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ── Admin User ───────────────────────────────────────
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String   @default("Admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Profile / Bio ────────────────────────────────────
+model Profile {
+  id               String   @id @default(cuid())
+  name             String   @default("Saran Neralla")
+  tagline          String   @default("Full Stack Developer")
+  bio              String
+  avatarUrl        String?
+  resumeUrl        String?
+  location         String   @default("India")
+  availabilityStatus String @default("Open to work")
+  yearsExperience  Int      @default(0)
+  projectsCompleted Int     @default(0)
+  githubUrl        String?
+  linkedinUrl      String?
+  twitterUrl       String?
+  email            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// ── Hero Section Content ─────────────────────────────
+model HeroContent {
+  id            String   @id @default(cuid())
+  greeting      String   @default("Hi, I'm")
+  name          String   @default("Saran Neralla")
+  roles         String   @default("[\"Full Stack Developer\", \"Problem Solver\", \"Builder\"]")
+  ctaPrimaryText   String @default("View My Work")
+  ctaSecondaryText String @default("Contact Me")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ── Projects ─────────────────────────────────────────
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String  @default("FULLSTACK")
+  techStack   String   @default("[]")
+  imageUrl    String?
+  githubUrl   String?
+  liveUrl     String?
+  featured    Boolean  @default(false)
+  displayOrder Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+
+// ── Experience ───────────────────────────────────────
+model Experience {
+  id          String   @id @default(cuid())
+  company     String
+  role        String
+  startDate   DateTime
+  endDate     DateTime?
+  description String
+  logoUrl     String?
+  displayOrder Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ── Education ────────────────────────────────────────
+model Education {
+  id          String   @id @default(cuid())
+  degree      String
+  institution String
+  year        String
+  grade       String?
+  logoUrl     String?
+  displayOrder Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ── Skills ───────────────────────────────────────────
+model Skill {
+  id           String   @id @default(cuid())
+  name         String
+  iconUrl      String?
+  category     String   @default("OTHER")
+  proficiency  Int      @default(80)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+
+
+// ── Certifications ───────────────────────────────────
+model Certification {
+  id            String   @id @default(cuid())
+  name          String
+  issuer        String
+  date          DateTime
+  credentialUrl String?
+  badgeImageUrl String?
+  displayOrder  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ── Testimonials ─────────────────────────────────────
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  company   String?
+  avatarUrl String?
+  quote     String
+  display   Boolean  @default(true)
+  displayOrder Int   @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Contact Messages ─────────────────────────────────
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ── Site Settings ────────────────────────────────────
+model SiteSettings {
+  id                 String   @id @default(cuid())
+  siteName           String   @default("Saran Neralla")
+  siteDescription    String   @default("Full Stack Developer Portfolio")
+  ogImageUrl         String?
+  showTestimonials   Boolean  @default(true)
+  showGithubStats    Boolean  @default(true)
+  showSpotifyWidget  Boolean  @default(false)
+  showVisitorCounter Boolean  @default(true)
+  visitorCount       Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
